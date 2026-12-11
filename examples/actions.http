@@ -1,0 +1,366 @@
+@base = http://127.0.0.1:20020
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/open-evidence-shelf
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "clock": 10
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/register-audience
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "expected_epoch": 0,
+  "expires": 80,
+  "role": "editor",
+  "channels": [
+    "study-desk"
+  ],
+  "scopes": [
+    "published"
+  ],
+  "sponsor": "none"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/stage-track-noise-bundle
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "G3 秋季第 6 轮计划",
+        "quotation": "北围栏 G3 训练，研究范围 0–120 秒，至少覆盖 100 秒，仪器证明见设备清单。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 100,
+          "max_db_a10": 670,
+          "instruments": [
+            "meter-g3"
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "G3 第 6 轮前段",
+        "quotation": "G3 0–60 秒的等效声级为 64.0 dBA。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "sound-sample",
+        "details": {
+          "window": [
+            0,
+            60
+          ],
+          "db_a10": 640,
+          "instrument": "meter-g3"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "G3 第 6 轮后段",
+        "quotation": "G3 60–120 秒的等效声级为 64.0 dBA。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "sound-sample",
+        "details": {
+          "window": [
+            60,
+            120
+          ],
+          "db_a10": 640,
+          "instrument": "meter-g3"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-4",
+      "record": {
+        "heading": "G3 第 5 轮归档计划",
+        "quotation": "旧轮次采用不同的设备组合，保留作归档追溯。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 5,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 96,
+          "max_db_a10": 690,
+          "instruments": [
+            "retired-meter"
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "G3 秋季第 6 轮计划",
+        "quotation": "北围栏 G3 训练，研究范围 0–120 秒，至少覆盖 100 秒，仪器证明见设备清单。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 180,
+          "max_db_a10": 670,
+          "instruments": [
+            "meter-g3"
+          ]
+        }
+      }
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/stage-track-noise-bundle
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "G3 秋季第 6 轮计划",
+        "quotation": "北围栏 G3 训练，研究范围 0–120 秒，至少覆盖 100 秒，仪器证明见设备清单。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 100,
+          "max_db_a10": 670,
+          "instruments": [
+            "meter-g3"
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "G3 第 6 轮前段",
+        "quotation": "G3 0–60 秒的等效声级为 64.0 dBA。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "sound-sample",
+        "details": {
+          "window": [
+            0,
+            60
+          ],
+          "db_a10": 640,
+          "instrument": "meter-g3"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "G3 第 6 轮后段",
+        "quotation": "G3 60–120 秒的等效声级为 64.0 dBA。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "sound-sample",
+        "details": {
+          "window": [
+            60,
+            120
+          ],
+          "db_a10": 640,
+          "instrument": "meter-g3"
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-4",
+      "record": {
+        "heading": "G3 第 5 轮归档计划",
+        "quotation": "旧轮次采用不同的设备组合，保留作归档追溯。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 5,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 96,
+          "max_db_a10": 690,
+          "instruments": [
+            "retired-meter"
+          ]
+        }
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "G3 秋季第 6 轮计划",
+        "quotation": "北围栏 G3 训练，研究范围 0–120 秒，至少覆盖 100 秒，仪器证明见设备清单。",
+        "track": "cedar-oval",
+        "study": "autumn-community-study",
+        "grid": "north-fence-g3",
+        "classification": "training",
+        "campaign": 6,
+        "kind": "campaign-plan",
+        "details": {
+          "window": [
+            0,
+            120
+          ],
+          "required_seconds": 180,
+          "max_db_a10": 670,
+          "instruments": [
+            "meter-g3"
+          ]
+        }
+      }
+    }
+  ]
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/publish-track-noise-bundle
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/find-track-noise-study
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "channel": "study-desk",
+  "query": {
+    "words": "北围栏 G3 训练",
+    "track": "cedar-oval",
+    "study": "autumn-community-study",
+    "grid": "north-fence-g3",
+    "classification": "training"
+  }
+}
